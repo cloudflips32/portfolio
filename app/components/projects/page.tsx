@@ -68,7 +68,7 @@ export default function Projects() {
         {/* Mobile: Swiper carousel */}
         <div className="md:hidden">
           <span className="font-mono-label text-xs uppercase tracking-widest block mb-3" style={{ color: "rgba(245,236,205,0.3)" }}>
-            §03
+            §04
           </span>
           <h2
             className="font-display leading-none mb-6"
@@ -134,7 +134,7 @@ export default function Projects() {
           {/* Sidebar */}
           <div className="w-52 lg:w-64 shrink-0">
             <span className="font-mono-label text-xs uppercase tracking-widest block mb-4" style={{ color: "rgba(245,236,205,0.3)" }}>
-              §03
+              §04
             </span>
             <h2
               className="font-display leading-none mb-8"

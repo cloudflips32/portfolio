@@ -38,22 +38,22 @@ export default function Skills() {
       className="relative flex items-center overflow-hidden"
       style={{ backgroundColor: "#0C0910", minHeight: "100svh", borderTop: "1px solid rgba(245,236,205,0.06)" }}
     >
-      <div ref={sectionRef} className="relative max-w-7xl mx-auto px-6 md:px-8 py-20 md:py-16 w-full">
+      <div ref={sectionRef} className="relative max-w-7xl mx-auto px-5 md:px-8 py-6 md:py-16 w-full">
         {/* Header row */}
-        <div className="flex flex-col md:flex-row md:items-end md:gap-16 mb-8 md:mb-10">
-          <div className="mb-6 mt-2 md:mb-0 md:w-64 shrink-0">
-            <span className="font-mono-label text-xs uppercase tracking-widest block mb-3" style={{ color: "rgba(245,236,205,0.3)" }}>
+        <div className="flex flex-col md:flex-row md:items-end md:gap-16 mb-3 md:mb-10">
+          <div className="mb-3 md:mb-0 md:w-64 shrink-0">
+            <span className="font-mono-label text-[10px] md:text-xs uppercase tracking-widest block mb-2 md:mb-3" style={{ color: "rgba(245,236,205,0.3)" }}>
               §02
             </span>
             <h2
-              className="font-display leading-none"
-              style={{ fontSize: "clamp(2rem, 4vw, 3.5rem)", color: "#F5ECCD" }}
+              className="font-display leading-none text-[clamp(1.75rem,4vw,3.5rem)] md:text-[clamp(2rem,4vw,3.5rem)]"
+              style={{ color: "#F5ECCD" }}
             >
               Skills &amp;<br />
               <span style={{ color: "#0B6E4F" }}>Stack</span>
             </h2>
           </div>
-          <p className="text-sm leading-relaxed md:pb-2" style={{ color: "rgba(245,236,205,0.45)", maxWidth: "360px" }}>
+          <p className="text-xs md:text-sm leading-relaxed md:pb-2" style={{ color: "rgba(245,236,205,0.45)", maxWidth: "360px" }}>
             Tools I reach for daily, and the ones I pull out when the job demands it.
           </p>
         </div>
@@ -66,7 +66,7 @@ export default function Skills() {
           {SKILLS.map(({ category, items }, idx) => (
             <div
               key={category}
-              className="p-4 md:p-6 transition-all duration-500"
+              className="p-3 md:p-6 transition-all duration-500"
               style={{
                 backgroundColor: "#0C0910",
                 opacity: visible ? 1 : 0,
@@ -74,16 +74,16 @@ export default function Skills() {
                 transitionDelay: `${idx * 100}ms`,
               }}
             >
-              <p className="font-mono-label text-xs uppercase tracking-widest mb-3 md:mb-4" style={{ color: "#E6AF2E" }}>
+              <p className="font-mono-label text-[10px] md:text-xs uppercase tracking-widest mb-2 md:mb-4" style={{ color: "#E6AF2E" }}>
                 {category}
               </p>
-              <ul className="space-y-1.5">
+              <ul className="space-y-0.5 md:space-y-1.5">
                 {items.map((skill) => (
                   <li
                     key={skill}
-                    className="font-display cursor-pointer transition-colors duration-150"
+                    className="font-display cursor-pointer transition-colors duration-150 leading-snug"
                     style={{
-                      fontSize: "clamp(0.85rem, 1.5vw, 1.1rem)",
+                      fontSize: "clamp(0.75rem, 1.5vw, 1.1rem)",
                       color: hovered === skill ? "#F5ECCD" : "rgba(245,236,205,0.55)",
                     }}
                     onMouseEnter={() => setHovered(skill)}

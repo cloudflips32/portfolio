@@ -147,7 +147,7 @@ export default function Contact() {
           {/* Info column */}
           <div className="md:w-72 lg:w-80 shrink-0 md:flex md:flex-col">
             <span className="font-mono-label text-xs uppercase tracking-widest block mb-2 md:mb-3" style={{ color: "rgba(245,236,205,0.3)" }}>
-              §04
+              §05
             </span>
             <h2
               className="font-display leading-none mb-3 md:mb-6"

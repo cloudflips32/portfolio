@@ -2,7 +2,7 @@
 
 import {useState, useEffect} from 'react'
 
-const NAV_ITEMS = ["About", "Skills", "Projects", "Contact"];
+const NAV_ITEMS = ["About", "Skills", "Education", "Projects", "Contact"];
 
 export default function NavBar({ activeSection, goToSlide }: { activeSection: string; goToSlide: (section: string) => void }) {
   const [menuOpen, setMenuOpen] = useState(false);
