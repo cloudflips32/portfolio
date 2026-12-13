@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 
@@ -27,8 +28,8 @@ const EDUCATION: EducationEntry[] = [
     short: "BAS, Information Systems",
     institution: "Florida SouthWestern State College",
     description:
-      "Aims to hone a student's ability to manage projects, analyze systems, develop mobile applications, and manage information systems.",
-    highlights: ["Project Management", "C#", "JavaScript", "Technical Communication"],
+      "Honed my ability to manage projects, analyze systems, develop mobile applications, and manage information systems.",
+    highlights: ["Project Management", "C#", "JavaScript", "DSA"],
     accent: "#0B6E4F",
     image: "/coming-soon.jpeg",
   },
@@ -39,7 +40,7 @@ const EDUCATION: EducationEntry[] = [
     short: "AS, Computer Programming",
     institution: "Florida SouthWestern State College",
     description:
-      "Two-year program in foundational programming, software design, and database management — the prerequisite path toward the BAS in Information Systems Technology.",
+      "Foundational programming, software design, and database management. Prerequisite for BAS- Information Systems Technology degree program.",
     highlights: ["JavaScript", "SQL", "Software Design", "Databases"],
     accent: "#0B6E4F",
     image: "/deg-AS.jpeg",
@@ -91,7 +92,61 @@ const EDUCATION: EducationEntry[] = [
   },
 ];
 
-function EducationCard({ entry }: { entry: EducationEntry }) {
+const aura = (accent: string) =>
+  `0 0 0 1px ${accent}66, 0 0 18px 2px ${accent}59, 0 0 42px 8px ${accent}26`;
+
+function Lightbox({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [onClose]);
+
+  if (!mounted) return null;
+
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={alt}
+      onClick={onClose}
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-10"
+      style={{ backgroundColor: "rgba(12,9,16,0.94)", backdropFilter: "blur(8px)" }}
+    >
+      <button
+        onClick={onClose}
+        aria-label="Close image"
+        className="absolute top-5 right-5 md:top-8 md:right-8 font-mono-label text-xs uppercase tracking-widest transition-colors duration-200"
+        style={{ color: "rgba(245,236,205,0.6)" }}
+        onMouseEnter={(e) => (e.currentTarget.style.color = "#E6AF2E")}
+        onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(245,236,205,0.6)")}
+      >
+        Close ✕
+      </button>
+
+      <img
+        src={src}
+        alt={alt}
+        onClick={(e) => e.stopPropagation()}
+        className="max-h-full max-w-full object-contain border"
+        style={{ borderColor: "rgba(245,236,205,0.15)" }}
+      />
+    </div>,
+    document.body
+  );
+}
+
+function EducationCard({ entry, onImageClick }: { entry: EducationEntry; onImageClick?: (src: string) => void }) {
   return (
     <article
       className="border transition-colors duration-300"
@@ -149,12 +204,22 @@ function EducationCard({ entry }: { entry: EducationEntry }) {
 
         {entry.image && (
           <div className="flex justify-end mt-4">
-            <img
-              src={entry.image}
-              alt={`${entry.degree} — ${entry.institution}`}
-              className="w-28 border"
-              style={{ borderColor: "rgba(245,236,205,0.1)" }}
-            />
+            <button
+              type="button"
+              onClick={() => onImageClick?.(entry.image!)}
+              aria-label={`View ${entry.degree} image full screen`}
+              className="cursor-zoom-in transition-shadow duration-300"
+              style={{ borderRadius: "2px" }}
+              onMouseEnter={(e) => (e.currentTarget.style.boxShadow = aura(entry.accent))}
+              onMouseLeave={(e) => (e.currentTarget.style.boxShadow = "none")}
+            >
+              <img
+                src={entry.image}
+                alt={`${entry.degree} — ${entry.institution}`}
+                className="w-28 border"
+                style={{ borderColor: "rgba(245,236,205,0.1)" }}
+              />
+            </button>
           </div>
         )}
       </div>
@@ -165,6 +230,7 @@ function EducationCard({ entry }: { entry: EducationEntry }) {
 export default function Education() {
   const [active, setActive] = useState(0);
   const [visible, setVisible] = useState(false);
+  const [lightbox, setLightbox] = useState<string | null>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
   const current = EDUCATION[active];
 
@@ -222,7 +288,7 @@ export default function Education() {
           >
             {EDUCATION.map((entry) => (
               <SwiperSlide key={entry.index}>
-                <EducationCard entry={entry} />
+                <EducationCard entry={entry} onImageClick={setLightbox} />
               </SwiperSlide>
             ))}
           </Swiper>
@@ -329,18 +395,36 @@ export default function Education() {
                 </div>
 
                 {current.image && (
-                  <img
-                    src={current.image}
-                    alt={`${current.degree} — ${current.institution}`}
-                    className="w-32 lg:w-60 rounded-lg shrink-0 border hover:scale-120"
-                    style={{ borderColor: "rgba(245,236,205,0.12)" }}
-                  />
+                  <button
+                    type="button"
+                    onClick={() => setLightbox(current.image!)}
+                    aria-label={`View ${current.degree} image full screen`}
+                    className="shrink-0 cursor-zoom-in transition-shadow duration-300"
+                    style={{ borderRadius: "8px" }}
+                    onMouseEnter={(e) => (e.currentTarget.style.boxShadow = aura(current.accent))}
+                    onMouseLeave={(e) => (e.currentTarget.style.boxShadow = "none")}
+                  >
+                    <img
+                      src={current.image}
+                      alt={`${current.degree} — ${current.institution}`}
+                      className="w-32 lg:w-60 rounded-lg border"
+                      style={{ borderColor: "rgba(245,236,205,0.12)" }}
+                    />
+                  </button>
                 )}
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      {lightbox && (
+        <Lightbox
+          src={lightbox}
+          alt={current.degree}
+          onClose={() => setLightbox(null)}
+        />
+      )}
     </section>
   );
 }
